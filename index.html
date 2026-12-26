@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!--
+  PORTFOLIO — Mihiret Birega
+  To customize: edit PERSONAL_CONFIG in script.js (one place only).
+  Put your images in /images: profile.jpg, about.jpg, project1.jpg, project2.jpg, project3.jpg
+  Missing images automatically fall back to a gradient placeholder.
+-->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Mihiret Birega — Frontend Developer. I build beautiful, responsive, and interactive digital experiences." />
+  <meta name="author" content="Mihiret Birega" />
+  <meta name="theme-color" content="#0B1020" />
+  <title>Mihiret Birega — Frontend Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ NIGHT SKY LAYER ============ -->
+  <div class="night-sky" aria-hidden="true">
+    <canvas id="night-sky-canvas"></canvas>
+    <div class="moon"></div>
+  </div>
+
+  <!-- ============ SUBTLE CURSOR FOLLOWER ============ -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a href="#home" class="nav-logo" aria-label="Go to top">
+        <span class="logo-mark" id="logo-mark" aria-hidden="true">M</span>
+        <span class="logo-text" data-config="name">Mihiret Birega</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button"
+                aria-label="Toggle color theme" title="Toggle light / dark theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+        </button>
+
+        <button class="nav-toggle" id="nav-toggle" type="button"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section id="home" class="section hero">
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+          <p class="hero-greeting reveal">👋 Hello, I'm</p>
+          <h1 class="hero-name reveal" data-config="name">Mihiret Birega</h1>
+          <p class="hero-role reveal" aria-live="polite">
+            <span id="typed-text"></span><span class="typed-cursor" aria-hidden="true">|</span>
+          </p>
+          <p class="hero-intro reveal" data-config="intro">
+            I build beautiful, responsive, and interactive digital experiences.
+          </p>
+
+          <div class="hero-cta reveal">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          </div>
+
+          <div class="hero-socials reveal" id="hero-socials" aria-label="Social links"></div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="floating-shape shape-1" aria-hidden="true"></div>
+          <div class="floating-shape shape-2" aria-hidden="true"></div>
+
+          <div class="profile-frame">
+            <img src=".file_00000000615492118f29f4f27438bc19.png"
+                 alt="Portrait of Mihiret Birega"
+                 class="profile-img"
+                 data-config-src="profileImage"
+                 width="360" height="360" loading="eager" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section about">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">About Me</span>
+          <h2 class="section-title">A little about who I am</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-visual reveal">
+            <div class="about-image-wrap">
+              <img src="images/about.jpg"
+                   alt="About Mihiret Birega"
+                   data-config-src="aboutImage"
+                   loading="lazy" width="600" height="600" />
+            </div>
+          </div>
+
+          <div class="about-content">
+            <p class="about-lead reveal" data-config="about">
+              I am a passionate developer who enjoys transforming creative ideas into modern digital experiences.
+            </p>
+
+            <ul class="about-facts reveal">
+              <li>
+                <span class="fact-label">Name</span>
+                <span class="fact-value" data-config="name">Mihiret Birega</span>
+              </li>
+              <li>
+                <span class="fact-label">Role</span>
+                <span class="fact-value" data-config="profession">Frontend Developer</span>
+              </li>
+              <li>
+                <span class="fact-label">Experience</span>
+                <span class="fact-value" data-config="experience">Beginner / Student</span>
+              </li>
+              <li>
+                <span class="fact-label">Location</span>
+                <span class="fact-value" data-config="location">Ethiopia</span>
+              </li>
+              <li>
+                <span class="fact-label">Email</span>
+                <span class="fact-value" data-config="email">alex@example.com</span>
+              </li>
+              <li>
+                <span class="fact-label">Phone</span>
+                <span class="fact-value" data-config="phone">+251 947063877</span>
+              </li>
+            </ul>
+
+            <p class="about-motto reveal" data-config="motto">
+              Turning ideas into beautiful digital experiences.
+            </p>
+
+            <div class="about-cta reveal">
+              <a href="#" class="btn btn-primary" data-config-href="resume" download>Download CV</a>
+              <a href="#contact" class="btn btn-ghost">Let's Talk</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section skills">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">Skills</span>
+          <h2 class="section-title">Tools I work with</h2>
+          <p class="section-subtitle">Illustrative levels — edit them in <code>PERSONAL_CONFIG.skills</code>.</p>
+        </header>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" class="section services">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">Services</span>
+          <h2 class="section-title">What I can help you build</h2>
+        </header>
+
+        <div class="services-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section projects">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">Projects</span>
+          <h2 class="section-title">Selected work</h2>
+          <p class="section-subtitle">A few things I've built while learning and experimenting.</p>
+        </header>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION / EXPERIENCE ============ -->
+    <section id="education" class="section timeline-section">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">Journey</span>
+          <h2 class="section-title">Education &amp; Experience</h2>
+          <p class="section-subtitle">My learning path — editable placeholder content.</p>
+        </header>
+
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">Contact</span>
+          <h2 class="section-title">Let's work together</h2>
+          <p class="section-subtitle">Have a project in mind? Send a message — I'll get back to you.</p>
+        </header>
+
+        <div class="contact-grid">
+
+          <aside class="contact-info reveal">
+            <div class="contact-card">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg>
+              </span>
+              <div>
+                <h3 class="contact-label">Email</h3>
+                <a class="contact-value" data-config="email" data-config-href="email" href="mailto:alex@example.com">alex@example.com</a>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+              </span>
+              <div>
+                <h3 class="contact-label">Phone</h3>
+                <a class="contact-value" data-config="phone" data-config-href="phoneHref" href="tel:+251947063877">+251 947063877</a>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <h3 class="contact-label">Location</h3>
+                <span class="contact-value" data-config="location">Ethiopia</span>
+              </div>
+            </div>
+
+            <div class="contact-socials" id="contact-socials" aria-label="Social links"></div>
+          </aside>
+
+          <form class="contact-form reveal" id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required />
+                <span class="form-error" data-error-for="name" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+                <span class="form-error" data-error-for="email" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="What's this about?" required />
+              <span class="form-error" data-error-for="subject" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+              <span class="form-error" data-error-for="message" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-note">
+              This form opens your default email app with the message pre-filled.
+              To receive messages directly, connect a service like Formspree or EmailJS.
+            </p>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo">
+          <span class="logo-mark" aria-hidden="true">M</span>
+          <span class="logo-text" data-config="name">Mihiret Birega</span>
+        </a>
+        <p class="footer-statement" data-config="motto">
+          Turning ideas into beautiful digital experiences.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-social">
+        <h4>Connect</h4>
+        <div class="social-row" id="footer-socials" aria-label="Social links"></div>
+      </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="footer-copy" id="footer-copy">
+        © <span id="current-year">2025</span> Mihiret Birega. All rights reserved.
+      </p>
+      <p class="footer-made" data-config="footerText">
+        Designed and developed with passion by Mihiret Birega.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============ BACK TO TOP ============ -->
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <script src="java script.js"></script>
+</body>
+</html>
